@@ -1,7 +1,7 @@
 /* Chiangmai Vinyl — Admin (loaded by every visitor)
    1) Applies the edited shops / records / events / songs onto CATALOG before app.js renders
    2) Re-applies page edits (text, style, position, added blocks) after app.js renders
-   3) Shows the small white button (bottom-right) and the admin sign-in, then loads admin-ui.js
+   3) Shows the small white button (bottom-left) and the admin sign-in, then loads admin-ui.js
    Sign-in uses Supabase Auth when the cloud is configured: only the admin account can write
    (enforced by Row Level Security on the server). Without the cloud it falls back to a local
    password that only protects this browser. */
@@ -204,7 +204,7 @@ function loadUI(){
 }
 function mountButton(){
  const st=document.createElement('style');
- st.textContent='#cva-btn{all:initial;position:fixed;right:14px;bottom:14px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.45);cursor:pointer;z-index:99000;opacity:.9;transition:transform .15s,opacity .15s}#cva-btn:hover,#cva-btn:focus-visible{transform:scale(1.15);opacity:1;outline:2px solid #4da3ff;outline-offset:2px}@media print{#cva-btn{display:none}}'+
+ st.textContent='#cva-btn{all:initial;position:fixed;left:14px;bottom:14px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.45);cursor:pointer;z-index:99000;opacity:.9;transition:transform .15s,opacity .15s}#cva-btn:hover,#cva-btn:focus-visible{transform:scale(1.15);opacity:1;outline:2px solid #4da3ff;outline-offset:2px}@media print{#cva-btn{display:none}}'+
   '#cva-login{position:fixed;inset:0;z-index:99500;background:rgba(0,0,0,.6);display:grid;place-items:center;font:14px/1.5 system-ui,Tahoma,sans-serif}#cva-login form{background:#15171a;color:#eee;padding:22px;border-radius:14px;width:min(320px,calc(100vw - 32px));box-shadow:0 12px 40px rgba(0,0,0,.6);border:1px solid #333}#cva-login h2{margin:0 0 4px;font-size:18px;font-family:inherit;font-weight:600;letter-spacing:0}#cva-login p{margin:0 0 14px;color:#9aa;font-size:12px}#cva-login input{box-sizing:border-box;width:100%;min-height:0;padding:10px 12px;border-radius:8px;border:1px solid #444;background:#0d0e10;color:#fff;font:inherit;margin:0 0 10px}#cva-login .row{display:flex;gap:8px}#cva-login button{flex:1;min-height:0;padding:9px 12px;border-radius:8px;border:1px solid #444;background:#23262b;color:#fff;font:inherit;cursor:pointer}#cva-login button.go{background:#4da3ff;border-color:#4da3ff;color:#06121f;font-weight:600}#cva-login .err{color:#ff8a80;min-height:18px;font-size:12px;margin:-2px 0 8px}';
  document.head.appendChild(st);
  const b=document.createElement('button');b.id='cva-btn';b.type='button';b.setAttribute('aria-label','Admin');b.title='';
