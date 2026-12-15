@@ -45,7 +45,7 @@ const auth={
 /* ---------- PostgREST ---------- */
 async function headers(extra){
  const t=await token();
- return {apikey:KEY,Authorization:'Bearer '+(t||KEY),...extra};
+ return t?{apikey:KEY,Authorization:'Bearer '+t,...extra}:{apikey:KEY,...extra};
 }
 async function req(method,path,body,extra){
  if(!enabled)throw new Error('Cloud is not configured');
@@ -56,7 +56,7 @@ async function req(method,path,body,extra){
 }
 const db={
  select:(table,query='')=>req('GET',table+(query?'?'+query:'')),
- insert:(table,rows)=>req('POST',table,rows,{Prefer:'return=representation'}),
+ insert:(table,rows,opt)=>req('POST',table,rows,{Prefer:opt&&opt.minimal?'return=minimal':'return=representation'}),
  upsert:(table,rows)=>req('POST',table,rows,{Prefer:'resolution=merge-duplicates,return=representation'}),
  update:(table,query,patch)=>req('PATCH',table+'?'+query,patch,{Prefer:'return=representation'}),
  remove:(table,query)=>req('DELETE',table+'?'+query),

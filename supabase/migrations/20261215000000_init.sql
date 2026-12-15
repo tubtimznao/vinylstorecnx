@@ -208,3 +208,15 @@ join (values
   ('Anyone selling a second-hand Taylor Swift record? Happy to pay a fair price.','I have one! Message me on LINE @line1234')
 ) r(title, body) on r.title = p.title
 where not exists (select 1 from public.comments);
+
+-- ---------------------------------------------------------------- grants (RLS policies above still decide every row)
+grant usage on schema public to anon, authenticated;
+grant select on public.site_config, public.posts, public.comments to anon, authenticated;
+grant insert on public.posts, public.comments, public.submissions to anon, authenticated;
+grant update on public.site_config, public.submissions to authenticated;
+grant insert on public.site_config to authenticated;
+grant select on public.submissions, public.admins to authenticated;
+grant delete on public.posts, public.comments, public.submissions to authenticated;
+grant execute on function public.toggle_like(text, uuid, text), public.my_likes(text, uuid[]), public.admin_exists() to anon, authenticated;
+grant execute on function public.claim_admin(), public.is_admin() to authenticated;
+revoke execute on function public.claim_admin() from anon;

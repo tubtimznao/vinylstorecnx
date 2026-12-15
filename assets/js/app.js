@@ -432,7 +432,7 @@ function initCreate(){
     payload={name:fd.name,about:fd.about,start:fd.start,end:fd.end,venue:fd.venue,phone:fd.phone,email:fd.email,cost:fd.cost,poster:await C.upload('submissions',eventPoster,'event')};
    }
    msg.textContent='Sending…';
-   await C.db.insert('submissions',{kind,payload});
+   await C.db.insert('submissions',{kind,payload},{minimal:true});
    root.innerHTML=`<div class="glass panel create-done"><span class="eyebrow">THANK YOU</span><h2>${kind==='store'?'Your shop':'Your event'} was sent for review</h2><p class="muted">We'll check the details and publish it soon. We may contact you at the email you gave.</p><div class="actions"><a class="button primary" href="index.html">Back home</a><a class="button" href="create.html">Send another</a></div></div>`;
    window.scrollTo({top:0,behavior:'smooth'});
   }catch(err){msg.textContent='Could not send: '+err.message;btn.disabled=false}
