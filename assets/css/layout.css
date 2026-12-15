@@ -1,0 +1,72 @@
+
+/* Shared navigation, page layout and search styles. */
+:root{font-family:'Kanit','Tahoma',sans-serif;--surface:rgba(26,27,25,.65)}
+body{font-weight:400}
+body::before{background:linear-gradient(100deg,rgba(12,15,14,.76),rgba(32,22,16,.58)),url('../images/Background.png') center center/cover no-repeat,radial-gradient(ellipse at 80% 30%,#895332,#171b18)}
+h1,h2,h3{font-family:'Kanit','Tahoma',sans-serif;font-weight:700;letter-spacing:-.025em}
+.hero h1{font-weight:800}.hero h1 em{font-family:inherit;font-weight:800;font-style:normal}
+.media .placeholder{font-family:'Barlow Condensed','Kanit',sans-serif;font-weight:700;font-style:normal}
+button,.button{font-weight:600}
+.shell{margin-left:0;margin-right:0}
+.topbar{position:sticky;top:0;z-index:10;height:112px;padding:8px clamp(18px,5vw,70px);gap:16px;background:rgba(17,20,18,.45);backdrop-filter:blur(24px);border-bottom:0}
+.header-logo{display:block;flex-shrink:0;width:92px;line-height:0;border-radius:16px;overflow:hidden}
+.logo-frame{position:relative;display:block;width:100%;aspect-ratio:195 / 205;overflow:hidden;border-radius:16px}
+.logo-frame img{width:100%;height:100%;object-fit:contain}
+.header-actions{margin-left:auto;display:flex;align-items:center;gap:20px}
+#open-nav{display:flex;align-items:center;justify-content:center;min-width:52px;min-height:52px;padding:9px;border:0;background:transparent;border-radius:8px}
+.hamburger{width:34px;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.hamburger span{display:block;height:2px;width:34px;border-radius:2px;background:var(--ink)}
+.hamburger span:nth-child(2){width:23px}
+.cart-button{font-family:'Kanit',sans-serif;font-weight:600}
+#crumb{display:none!important}
+.sidebar{inset:0 0 0 auto;width:min(360px,90vw);height:100dvh;max-height:100dvh;overflow-y:auto;padding:34px 26px;border-right:0;border-left:1px solid var(--line);transform:translateX(105%);transition:transform .24s ease;visibility:hidden;background:rgba(19,23,21,.92)}
+.sidebar.open{transform:translateX(0);visibility:visible}
+.sidebar .brand{font-family:'Barlow Condensed',sans-serif;font-size:1.5rem;font-weight:800;letter-spacing:.015em;padding-right:42px;min-height:52px}
+#close-nav{display:block;position:absolute;top:34px;right:22px;border:0;background:transparent;font-size:1.5rem}
+.nav-caption{display:none}#navigation{margin-top:38px;gap:8px}
+#navigation a{font-family:'Barlow Condensed','Kanit',sans-serif;font-size:clamp(1.7rem,5vw,2.15rem);font-weight:800;text-transform:uppercase;letter-spacing:.015em;line-height:1.2;min-height:60px;padding:12px 16px}
+#navigation a>span,#navigation a>small{display:none}
+.side-note{display:none}
+.scrim{position:fixed;inset:0;z-index:19;background:#0009;backdrop-filter:blur(4px)}
+body.menu-open{overflow:hidden}
+body:not(.page-home) #main{max-width:860px}
+body:not(.page-home) #main .grid,body:not(.page-home) #main .two-col,body:not(.page-home) .product-detail{grid-template-columns:minmax(0,1fr)}
+body:not(.page-home) #main .filters{flex-direction:column}
+body:not(.page-home) .store-card .media{aspect-ratio:1.65}
+body:not(.page-home) .product-card .media{aspect-ratio:1.25}
+body:not(.page-home) .product-detail .media{width:100%;max-width:300px;margin-inline:auto}
+body:not(.page-home) .card-body{padding:22px}
+body:not(.page-home) .card-body h3{font-size:1.4rem}
+main{padding-bottom:80px}
+@media(max-width:760px){
+ .topbar{height:102px;padding:7px 18px}.header-logo{width:82px}.header-actions{gap:13px}
+ .cart-button{font-size:.88rem;padding:9px 12px}.hamburger{width:32px}.hamburger span{width:32px}.hamburger span:nth-child(2){width:21px}
+ #open-nav{min-width:48px;padding:7px}.hero h1{font-size:clamp(2.3rem,10vw,3rem)}
+ #navigation a{font-size:2rem}.intro h1{font-size:2.4rem;line-height:1.3}
+ body:not(.page-home) .card-body h3{font-size:1.25rem}
+}
+@media(prefers-reduced-motion:reduce){.sidebar{transition:none}}
+
+/* ไอคอน SVG ไม่มีกรอบปุ่ม — พื้นที่กด 48 × 48 px */
+.header-actions{gap:12px}
+.header-actions .header-icon{position:relative;display:flex;align-items:center;justify-content:center;width:48px;height:48px;min-width:48px;min-height:48px;flex-shrink:0;padding:8px;border:0;border-radius:0;background:transparent;box-shadow:none;color:var(--ink)}
+.header-actions .header-icon:hover{background:transparent;color:var(--accent)}
+.header-icon svg,.song-search-box>svg{width:30px;height:30px;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+/* จำนวนสินค้ารวมทุกชิ้น แสดงข้างไอคอนทางขวามือ */
+.header-actions #open-cart{width:auto;min-width:72px;gap:7px;padding-inline:7px}
+#open-cart #cart-count{position:static;flex-shrink:0;min-width:22px;height:22px;padding:0 5px;display:grid;place-content:center;border-radius:999px;background:var(--accent);color:#211a13;font:700 13px/1 'Kanit',sans-serif;box-shadow:none;pointer-events:none}
+@media(max-width:360px){.header-actions #open-cart{min-width:68px;gap:5px;padding-inline:5px}}
+#open-cart #cart-count[hidden]{display:grid!important}
+#search-dialog{width:min(640px,calc(100% - 28px));padding:24px}
+.song-search-box{display:flex;align-items:center;gap:12px;padding:7px 12px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.035)}
+.song-search-box>svg{width:25px;height:25px}
+.song-search-box input{border:0;background:transparent;padding:9px 0;min-width:0;flex:1;outline-offset:0}
+.song-search-box button{width:44px;height:44px;padding:5px;border:0;background:transparent;font-size:1.6rem;flex-shrink:0}
+#song-search-status{margin:16px 0 8px;font-size:.9rem;color:var(--muted)}
+#song-search-results{display:grid;gap:10px;max-height:52dvh;overflow:auto;overscroll-behavior:contain}
+.song-result{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;padding:15px;text-align:left}
+.song-result-text{min-width:0;overflow-wrap:anywhere}.song-result strong{display:block;font-weight:600;font-size:1rem}
+.song-result small{display:block;color:var(--muted);font-weight:400;margin-top:4px}.song-result .price{white-space:nowrap;font-size:1rem}
+@media(max-width:760px){.header-actions{gap:4px}.header-icon svg{width:28px;height:28px}#search-dialog{padding:20px}}
+@media(max-width:360px){.topbar{gap:8px;padding-inline:12px}.header-actions{gap:0}.header-logo{width:72px}}
+

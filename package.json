@@ -1,0 +1,1 @@
+{"name":"chiangmai-vinyl-html","version":"1.0.0","private":true,"description":"Mobile-first HTML prototype, no external dependencies","scripts":{"start":"node server.cjs"}}
