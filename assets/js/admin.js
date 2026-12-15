@@ -215,53 +215,45 @@ function mountButton(){
  document.body.appendChild(b);
 }
 let fails=0,lockUntil=0;
+/* Password-only sign-in: the site has one fixed admin account in Supabase Auth.
+   The typed password is padded so it meets Supabase's minimum length. */
+const ADMIN_EMAIL='admin@chiangmai-vinyl.site';
+const cloudPw=pw=>'cv-admin::'+pw;
 function showLogin(){
  if(document.getElementById('cva-login'))return;
  const w=document.createElement('div');w.id='cva-login';
  const cloud=C.enabled;
- w.innerHTML='<form autocomplete="on"><h2>Admin sign-in</h2><p class="sub">'+(cloud?'Sign in with the admin account to edit the website. Changes are published for every visitor.':'Enter the password to edit the website (offline mode — changes stay in this browser).')+'</p>'+
-  (cloud?'<input type="email" name="em" placeholder="Email" aria-label="Email" autocomplete="username" required>':'')+
-  '<input type="password" name="pw" placeholder="Password" aria-label="Password" autocomplete="'+(cloud?'current-password':'off')+'" required minlength="'+(cloud?6:1)+'"><div class="err" role="alert"></div><div class="row"><button type="button" class="cancel">Cancel</button><button type="submit" class="go">Sign in</button></div>'+
-  (cloud?'<p class="alt" hidden><button type="button" class="link signup">First time? Create the admin account</button></p>':'')+'</form>';
+ w.innerHTML='<form autocomplete="off"><h2>Admin sign-in</h2><p class="sub">Enter the admin password to edit the website.'+(cloud?' Changes are published for every visitor.':' (Offline mode — changes stay in this browser.)')+'</p>'+
+  '<input type="password" name="pw" placeholder="Password" aria-label="Password" autocomplete="current-password" required><div class="err" role="alert"></div><div class="row"><button type="button" class="cancel">Cancel</button><button type="submit" class="go">Sign in</button></div></form>';
  document.body.appendChild(w);
  const f=w.querySelector('form'),inp=f.pw,err=f.querySelector('.err'),go=f.querySelector('.go');
- let mode='in';
  const close=()=>{w.remove();document.removeEventListener('keydown',esc,true)};
  const esc=e=>{if(e.key==='Escape')close()};
  document.addEventListener('keydown',esc,true);
  w.addEventListener('mousedown',e=>{if(e.target===w)close()});
  f.querySelector('.cancel').onclick=close;
  const done=()=>{sessionStorage.setItem(AUTH_KEY,'1');A.setAdmin(true);close();fails=0;loadUI().then(ui=>ui.start()).catch(e=>alert(e.message))};
- if(cloud){
-  /* Offer sign-up only while no admin exists yet (the first account becomes the admin). */
-  C.db.rpc('admin_exists').then(x=>{if(x===false){const p=f.querySelector('.alt');p.hidden=false}}).catch(()=>{});
-  f.querySelector('.signup').onclick=()=>{mode=mode==='in'?'up':'in';go.textContent=mode==='up'?'Create admin account':'Sign in';f.querySelector('h2').textContent=mode==='up'?'Create the admin account':'Admin sign-in';f.querySelector('.signup').textContent=mode==='up'?'I already have an account':'First time? Create the admin account';inp.autocomplete=mode==='up'?'new-password':'current-password';err.textContent=''};
- }
+ const wrong=()=>{
+  fails++;inp.value='';inp.focus();go.disabled=false;
+  if(fails>=5){lockUntil=Date.now()+30000;fails=0;err.textContent='5 wrong attempts — locked for 30 s'}else err.textContent='Wrong password';
+ };
  f.addEventListener('submit',async e=>{
   e.preventDefault();
   const now=Date.now();
   if(now<lockUntil){err.textContent='Too many attempts — wait '+Math.ceil((lockUntil-now)/1000)+' s';return}
-  if(!cloud){
-   if(inp.value===ADMIN_PASSWORD)return done();
-   fails++;inp.value='';inp.focus();
-   if(fails>=5){lockUntil=Date.now()+30000;fails=0;err.textContent='5 wrong attempts — locked for 30 s'}else err.textContent='Wrong password';
-   return;
-  }
-  go.disabled=true;err.textContent=mode==='up'?'Creating account…':'Signing in…';
+  if(!cloud)return inp.value===ADMIN_PASSWORD?done():wrong();
+  go.disabled=true;err.textContent='Signing in…';
   try{
-   if(mode==='up'){
-    const r=await C.auth.signUp(f.em.value.trim(),inp.value);
-    if(!r.access_token){err.textContent='Account created. Confirm the email we sent you, then sign in.';go.disabled=false;mode='in';go.textContent='Sign in';return}
-   }else await C.auth.signIn(f.em.value.trim(),inp.value);
+   await C.auth.signIn(ADMIN_EMAIL,cloudPw(inp.value));
    const ok=await C.db.rpc('claim_admin');
    if(!ok){await C.auth.signOut();throw new Error('This account is not the site admin.')}
    done();
   }catch(ex){
-   fails++;if(fails>=5){lockUntil=Date.now()+30000;fails=0}
-   err.textContent=/invalid login/i.test(ex.message)?'Wrong email or password':ex.message;go.disabled=false;
+   if(/invalid/i.test(ex.message))wrong();
+   else{err.textContent=ex.message;go.disabled=false}
   }
  });
- setTimeout(()=>(f.em||inp).focus(),30);
+ setTimeout(()=>inp.focus(),30);
 }
 
 /* ================= start after app.js has rendered the page ================= */
