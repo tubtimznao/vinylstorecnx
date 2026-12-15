@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#151513"><meta name="description" content="Chiangmai Vinyl — a home for records, cassette tapes and the stories of the people who love them.">
+<title>Community · Chiangmai Vinyl</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Kanit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/features.css">
+<script src="assets/js/cloud-config.js"></script><script src="assets/js/cloud.js"></script><script src="assets/js/site-config.js"></script><script src="assets/js/admin-core.js"></script><script defer src="assets/js/data.js"></script><script defer src="assets/js/admin.js"></script><script defer src="assets/js/app.js"></script><script defer src="assets/js/ui.js"></script>
+</head>
+<body data-page="board">
+<a class="skip" href="#main">Skip to content</a>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="sidebar" id="sidebar" aria-label="Main menu">
+<a class="brand" href="index.html">CHIANGMAI VINYL</a>
+<button class="mobile close-nav" id="close-nav" aria-label="Close menu">✕</button>
+<p class="nav-caption">THE LISTENING ROOM</p>
+<nav id="navigation">
+<a href="index.html"><span>01</span> Home</a><a href="about.html"><span>02</span> About</a><a href="stores.html"><span>03</span> Record Store</a><a href="events.html"><span>04</span> Events</a><a href="community.html"><span>05</span> Community</a><a href="create.html"><span>06</span> Create your own</a><a href="contact.html"><span>07</span> Contact</a>
+</nav>
+<div class="side-note"><span class="eyebrow">OLD SOUNDS. NEW STORIES.</span><p>Some memories<br>only sound right on the original record</p><small>CHIANG MAI, THAILAND</small></div>
+</aside>
+<div class="shell">
+<header class="topbar">
+<a class="header-logo" href="index.html" aria-label="Chiangmai Vinyl home"><span class="logo-frame" id="logo-frame"><img id="shop-logo" src="assets/images/logo.png" alt="Chiangmai Vinyl"></span></a>
+<span id="crumb" hidden aria-hidden="true"></span>
+<form class="header-search" id="header-search" role="search" autocomplete="off">
+<label class="header-search-box"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><circle cx="13.5" cy="13.5" r="9.2"></circle><path d="m20.2 20.2 7.2 7.2"></path></svg><input id="site-search" name="q" type="search" placeholder="Explore your tape, artist, shop" aria-label="Search tapes, artists and shops" maxlength="120" aria-controls="search-panel" aria-expanded="false"></label>
+<div class="search-panel" id="search-panel" role="listbox" hidden></div>
+</form>
+<div class="header-actions"><button class="cart-button header-icon" id="open-cart" type="button" aria-label="Open cart" aria-haspopup="dialog"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><path d="M7 9.5h18a1.5 1.5 0 0 1 1.5 1.4L28 26a2.8 2.8 0 0 1-2.8 3H6.8A2.8 2.8 0 0 1 4 26l1.5-15.1A1.5 1.5 0 0 1 7 9.5Z"></path><path d="M10.5 12V7a5.5 5.5 0 0 1 11 0v5"></path><circle cx="10.5" cy="13.2" r="1.5"></circle><circle cx="21.5" cy="13.2" r="1.5"></circle></svg><span id="cart-count" aria-hidden="true">0</span></button>
+<button id="open-nav" class="icon-button" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar"><span class="hamburger" aria-hidden="true"><span></span><span></span><span></span></span></button></div>
+</header>
+<main id="main" tabindex="-1">
+<div class="intro"><span class="eyebrow">COMMUNITY BOARD</span><h1>Conversations by the turntable</h1><p>Review your favourite records, recommend shops and share memories that come with music.</p></div><div class="board-tools"><form class="board-search" id="board-search" role="search"><input type="search" id="board-q" placeholder="Search threads…" aria-label="Search threads" maxlength="80"><button type="submit">Search</button></form><button type="button" class="primary" id="new-thread">＋ New thread</button></div><p class="fineprint" id="board-status" aria-live="polite"></p><div id="posts"></div><div class="board-more"><button type="button" id="board-more" hidden>Load more threads</button></div>
+</main>
+</div>
+<dialog id="product-dialog" aria-labelledby="product-title"></dialog>
+<dialog id="cart-dialog" class="cart-dialog" aria-labelledby="cart-title"></dialog>
+<dialog id="event-dialog" aria-labelledby="event-title"></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body></html>

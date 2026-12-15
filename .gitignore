@@ -1,0 +1,7 @@
+.DS_Store
+**/.DS_Store
+node_modules/
+.netlify/
+.claude/settings.local.json
+supabase/.temp/
+supabase/.branches/

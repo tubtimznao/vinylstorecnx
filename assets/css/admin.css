@@ -1,0 +1,141 @@
+/* Chiangmai Vinyl — admin editor styles (loaded only after sign-in) */
+.cva-root,.cva-root *{box-sizing:border-box;font-family:system-ui,'Segoe UI',Tahoma,sans-serif!important;letter-spacing:0!important;text-transform:none!important}
+.cva-panel{position:fixed;top:0;bottom:0;width:340px;z-index:99100;display:flex;flex-direction:column;background:#14161a;color:#e6e8ea;font-size:13px;line-height:1.45;box-shadow:0 0 40px rgba(0,0,0,.55);border:0 solid #2b2f36}
+.cva-panel[hidden]{display:none!important}
+.cva-dock-left{left:0;border-right-width:1px}
+.cva-dock-right{right:0;border-left-width:1px}
+.cva-panel.cva-min{bottom:auto}
+.cva-min .cva-strip,.cva-min .cva-tabs,.cva-min .cva-body,.cva-min .cva-foot{display:none}
+.cva-head{display:flex;align-items:center;gap:6px;padding:9px 10px;background:#0e1013;border-bottom:1px solid #2b2f36}
+.cva-head b{font-size:13px;letter-spacing:.12em!important;color:#4da3ff}
+.cva-sp{flex:1}
+.cva-root button{min-height:0!important;padding:6px 10px;font-size:12.5px;line-height:1.3;color:#e6e8ea;background:#23272e;border:1px solid #3a3f48;border-radius:6px!important;cursor:pointer;font-weight:500}
+.cva-root button:hover{background:#2e333b}
+.cva-root button:disabled{opacity:.4;cursor:default}
+.cva-root .cva-ic{padding:3px 9px;font-size:14px;background:transparent;border-color:transparent}
+.cva-root .cva-b.pri,.cva-root .pri{background:#4da3ff;border-color:#4da3ff;color:#06121f;font-weight:600}
+.cva-root .cva-b.pri:hover{background:#79bbff}
+.cva-root .danger{color:#ff9a90;border-color:#5a2f2c;background:#2a1a19}
+.cva-root .danger:hover{background:#3a2220}
+.cva-root .cva-x{padding:3px 8px;color:#9aa3ad;flex:none}
+.cva-root .cva-chip{padding:2px 7px;font-size:11.5px;background:#1c2026}
+.cva-strip{display:flex;gap:14px;padding:7px 12px;background:#101216;border-bottom:1px solid #2b2f36;font-size:12px}
+.cva-root label{display:flex!important;align-items:center;gap:6px;margin:0!important;cursor:pointer}
+.cva-tabs{display:flex!important;gap:0!important;border-bottom:1px solid #2b2f36;background:#101216}
+.cva-root .cva-tabs button{flex:1;padding:8px 2px;border:0;border-bottom:2px solid transparent;border-radius:0!important;background:transparent;font-size:12px;color:#9aa3ad}
+.cva-root .cva-tabs button.on{color:#4da3ff;border-bottom-color:#4da3ff;background:#14161a}
+.cva-body{flex:1;overflow-y:auto;padding:10px 12px 24px;overscroll-behavior:contain}
+.cva-foot{display:flex!important;justify-content:space-between;align-items:center;gap:8px;padding:7px 12px;border-top:1px solid #2b2f36;background:#0e1013;margin:0!important;border-left:0!important;border-right:0!important;border-bottom:0!important;font-size:12px!important}
+.cva-status{color:#8fd19e;font-size:12px}.cva-status.bad{color:#ff8a80}
+.cva-root input[type=text],.cva-root input[type=search],.cva-root input[type=number],.cva-root input[type=password],.cva-root select,.cva-root textarea{width:100%;min-height:0!important;height:auto;padding:6px 8px!important;font-size:13px;color:#e6e8ea;background:#0d0f12;border:1px solid #3a3f48;border-radius:6px;margin:0!important}
+.cva-root textarea{resize:vertical;min-height:60px!important;line-height:1.4}
+.cva-root input.bad{border-color:#ff6b60;background:#2a1513}
+.cva-root input[type=range]{width:100%;height:20px;min-height:0!important;padding:0!important;border:0;background:transparent;margin:0!important}
+.cva-root input[type=color]{width:42px;height:28px;min-height:0!important;padding:1px!important;border:1px solid #3a3f48;border-radius:6px;background:#0d0f12;flex:none;cursor:pointer}
+.cva-root input[type=checkbox]{width:16px;height:16px;min-height:0!important;padding:0!important;margin:0!important;accent-color:#4da3ff}
+.cva-root :focus-visible{outline:2px solid #4da3ff!important;outline-offset:1px!important}
+.cva-row{display:grid;grid-template-columns:112px 1fr;gap:8px;align-items:center;margin:0 0 7px}
+.cva-lab{color:#aab2bb;font-size:12px;margin:8px 0 4px}
+.cva-row .cva-lab{margin:0}
+.cva-ctl{display:flex;align-items:center;gap:6px;min-width:0}
+.cva-mut{color:#7d8791;font-size:11.5px;white-space:nowrap}
+.cva-hint{color:#8b95a0;font-size:12px;margin:6px 0 8px;line-height:1.5}
+.cva-sec{border:1px solid #2b2f36;border-radius:8px;margin:0 0 9px;background:#171a1f}
+.cva-sec>summary{padding:8px 10px;cursor:pointer;font-weight:600;font-size:12.5px;list-style:none;display:flex;justify-content:space-between}
+.cva-sec>summary::after{content:'▾';color:#7d8791}
+.cva-sec:not([open])>summary::after{content:'▸'}
+.cva-secbody{padding:2px 10px 10px}
+.cva-btns{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.cva-btns select{flex:1}
+.cva-chips{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0;align-items:center}
+.cva-crumb{margin:6px 0;font-size:12px;color:#aab2bb;line-height:2}
+.cva-crumb b{color:#4da3ff;font-weight:600;word-break:break-all}
+.cva-thumb{height:90px;border:1px dashed #3a3f48;border-radius:8px;background:#0d0f12 center/contain no-repeat;margin:6px 0}
+.cva-imgf{margin:0 0 12px}
+.cva-subtabs{display:flex;gap:4px;margin-bottom:10px;flex-wrap:wrap}
+.cva-root .cva-subtabs button{flex:1;padding:5px 4px}
+.cva-root .cva-subtabs button.on{background:#4da3ff;color:#06121f;border-color:#4da3ff}
+.cva-list{display:grid;gap:4px;margin-top:8px;max-height:52vh;overflow:auto}
+.cva-root .cva-li{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:7px 10px;background:#1a1d22}
+.cva-li small{color:#8b95a0;font-size:11.5px}
+.cva-frow{margin-bottom:8px}.cva-frow .cva-lab{margin-top:2px}
+.cva-meter{height:8px;border-radius:99px;background:#23272e;overflow:hidden;margin:4px 0}
+.cva-meter i{display:block;height:100%;background:linear-gradient(90deg,#4da3ff,#f0b429)}
+.cva-post{border:1px solid #2b2f36;border-radius:8px;padding:8px;margin-bottom:8px;display:grid;gap:4px;background:#171a1f}
+.cva-post small{color:#8b95a0}
+.cva-reply{border-left:2px solid #3a3f48;padding-left:8px;font-size:12px;color:#c3c9cf}
+
+/* กรอบเลือก / hover บนหน้าเว็บ */
+#cva-box,#cva-hov{position:fixed;display:none;pointer-events:none;z-index:99050;margin:0}
+#cva-box{border:2px solid #4da3ff;box-shadow:0 0 0 1px rgba(255,255,255,.6),0 0 0 9999px rgba(0,0,0,0);background:rgba(77,163,255,.07)}
+#cva-hov{border:1px dashed #9ccaff;background:rgba(77,163,255,.05)}
+.cva-hd{position:absolute;pointer-events:auto;background:#4da3ff;border:1px solid #fff;display:block}
+.cva-hd.r{right:-6px;top:50%;width:10px;height:22px;margin-top:-11px;cursor:ew-resize;border-radius:3px}
+.cva-hd.b{bottom:-6px;left:50%;height:10px;width:22px;margin-left:-11px;cursor:ns-resize;border-radius:3px}
+.cva-hd.c{right:-7px;bottom:-7px;width:14px;height:14px;cursor:nwse-resize;border-radius:3px}
+body.cva-edit [data-cv-hidden]{outline:1px dashed #ff6b60;outline-offset:-1px}
+body.cva-edit .sidebar{transition:none!important}
+
+/* Preview ตามขนาดจอ */
+.cva-preview{position:fixed;inset:0;z-index:99300;background:rgba(5,6,8,.92);display:flex;flex-direction:column}
+.cva-pv-bar{display:flex;gap:6px;align-items:center;padding:8px 12px;background:#0e1013;color:#e6e8ea;font-size:13px;flex-wrap:wrap}
+.cva-pv-bar b{margin-right:auto;color:#4da3ff}
+.cva-pv-stage{flex:1;overflow:auto;display:flex;justify-content:center;padding:12px}
+.cva-pv-dev{height:100%;min-height:400px;max-width:100%;background:#000;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px #3a3f48,0 20px 60px rgba(0,0,0,.6)}
+.cva-pv-dev iframe{width:100%;height:100%;border:0;background:#151513}
+
+/* จอเล็ก: แผงเป็น bottom sheet */
+@media(max-width:899px){
+ .cva-panel{top:auto;left:0;right:0;width:auto;height:54vh;border-width:1px 0 0;border-radius:14px 14px 0 0}
+ .cva-panel.cva-min{height:auto}
+ .cva-row{grid-template-columns:96px 1fr}
+}
+
+/* ---------- on-page editing (v2) ---------- */
+.cva-panel{bottom:52px!important;width:340px}
+body.cva-edit [data-cva]{cursor:default}
+body.cva-edit #main [data-cva]:not(#main){cursor:move}
+body.cva-dragging,body.cva-dragging *{cursor:grabbing!important;user-select:none!important}
+.cva-editing{outline:2px dashed #ffd166!important;outline-offset:3px;cursor:text!important;background:rgba(255,209,102,.06)}
+.cva-bar{position:fixed;z-index:99200;display:flex;align-items:center;gap:2px;flex-wrap:wrap;max-width:min(720px,calc(100vw - 16px));padding:4px;border-radius:10px;background:#14161a;border:1px solid #3a3f48;box-shadow:0 8px 28px rgba(0,0,0,.55);color:#e6e8ea;font-size:12px}
+.cva-bar[hidden]{display:none!important}
+.cva-root.cva-bar button{padding:4px 8px;min-width:28px;background:transparent;border-color:transparent;font-size:13px}
+.cva-root.cva-bar button:hover{background:#2e333b}
+.cva-root.cva-bar button.danger{color:#ff8a80}
+.cva-move{display:grid;place-items:center;width:28px;height:28px;border-radius:6px;background:#4da3ff;color:#06121f;font-size:16px;cursor:grab;touch-action:none}
+.cva-tag{padding:0 6px;color:#9ccaff;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cva-pos{padding:0 6px;color:#8a9099;font-variant-numeric:tabular-nums}
+.cva-note{flex-basis:100%;padding:4px 6px 2px;color:#ffd166}
+.cva-swatch{position:relative;display:grid;place-items:center;width:28px;height:28px;border-radius:6px;cursor:pointer;font-weight:700}
+.cva-swatch:hover{background:#2e333b}
+.cva-swatch input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;padding:0;border:0}
+.cva-menu{position:fixed;z-index:99300;display:grid;min-width:170px;padding:4px;border-radius:10px;background:#14161a;border:1px solid #3a3f48;box-shadow:0 8px 28px rgba(0,0,0,.55)}
+.cva-root.cva-menu button{text-align:left;background:transparent;border-color:transparent}
+.cva-dock{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:99150;display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:12px;background:#14161aee;border:1px solid #3a3f48;box-shadow:0 10px 30px rgba(0,0,0,.55);color:#e6e8ea;font-size:12.5px;max-width:calc(100vw - 70px);flex-wrap:wrap;backdrop-filter:blur(8px)}
+.cva-brand{color:#4da3ff;letter-spacing:.12em!important;padding:0 4px;font-size:12px}
+.cva-chk{display:flex;align-items:center;gap:4px;cursor:pointer;padding:0 4px}
+.cva-dock .cva-status{color:#8a9099;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 4px}
+.cva-dock .cva-status.bad{color:#ff8a80}
+.cva-vec{display:grid;gap:4px;margin:4px 0 8px}
+.cva-vec label{display:grid;grid-template-columns:110px 1fr 36px;align-items:center;gap:8px;font-size:12px}
+.cva-vec b{font-variant-numeric:tabular-nums;text-align:right;color:#9ccaff;font-weight:500}
+.cva-patterns{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:10px}
+.cva-root .cva-pat{display:flex;flex-direction:column;gap:4px;padding:4px;text-align:left;font-size:11.5px}
+.cva-pat span{display:block;height:54px;border-radius:4px}
+.cva-root .cva-pat.on{border-color:#4da3ff;box-shadow:0 0 0 1px #4da3ff}
+.cva-song{border:1px solid #2b2f36;border-radius:8px;margin:0 0 6px;overflow:hidden}
+.cva-song.open{padding-bottom:8px}
+.cva-song>*:not(.cva-song-head){margin-left:8px;margin-right:8px}
+.cva-root .cva-song-head{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-radius:0!important;background:transparent;padding:6px 8px}
+.cva-song-head>span:nth-child(2){flex:1;min-width:0;display:grid}
+.cva-song-head small{color:#8a9099}
+.cva-song-img{width:38px;height:38px;border-radius:5px;background:#2a2d2b center/cover;flex-shrink:0}
+.cva-subm{border:1px solid #2b2f36;border-radius:8px;padding:10px;margin:0 0 10px}
+.cva-subm-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cva-subm-h small{color:#8a9099;margin-left:auto}
+.cva-pill{font-size:10px;padding:2px 6px;border-radius:4px;background:#4da3ff;color:#06121f;font-weight:700}
+.cva-subm-imgs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.cva-subm-imgs img{width:64px;height:64px;object-fit:cover;border-radius:5px}
+.cva-subm dl{display:grid;grid-template-columns:76px 1fr;gap:3px 8px;margin:8px 0;font-size:12px}
+.cva-subm dt{color:#8a9099}.cva-subm dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:700px){.cva-panel{width:100%!important;left:0!important;right:0!important;top:auto!important;height:58vh}.cva-dock .cva-status{display:none}}
